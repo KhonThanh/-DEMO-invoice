@@ -20,7 +20,7 @@
     <main class="flex flex-col gap-10">
         <section class="container-l center-ver flex flex-col item-padding-80-0 gap-10"
             data-include="./component/header-title.html"></section>
-        <section class="container-l flex jus-sb gap-10 bg-primary flex-wrap padding-10 border-radius-10">
+        <section class="container-l flex jus-sb gap-10 bg-secondary flex-wrap padding-10 border-radius-10">
             <div class="item-left flex flex-col gap-10 ">
                 <div class="flex jus-sb center-ver gap-10 fill-view">
                     <h2 class="layout-component__title">Thông tin phiếu xuất</h2>
@@ -32,6 +32,50 @@
                     <div class="flex flex-wrap gap-30">
                         <div class="flex-1 flex flex-col gap-5">
                             <div id="popup-list-inv" class="flex flex-wrap gap-5 popup-list-inv">
+                                <label class="flex center-ver gap-5 cursor-pointer popup-list__item">
+                                    <input type="checkbox" class="setting-cb" value="group-inv-date" checked="">
+                                    Ngày xuất
+                                </label>
+
+                                <label class="flex center-ver gap-5 cursor-pointer popup-list__item">
+                                    <input type="checkbox" class="setting-cb" value="group-inv-serial" checked="">
+                                    Số phiếu
+                                </label>
+
+                                <label class="flex center-ver gap-5 cursor-pointer popup-list__item">
+                                    <input type="checkbox" class="setting-cb" value="group-inv-debt" checked="">
+                                    Số ngày được nợ
+                                </label>
+
+                                <label class="flex center-ver gap-5 cursor-pointer popup-list__item">
+                                    <input type="checkbox" class="setting-cb" value="group-inv-deadline" checked="">
+                                    Hạn thanh toán
+                                </label>
+
+                                <label class="flex center-ver gap-5 cursor-pointer popup-list__item">
+                                    <input type="checkbox" class="setting-cb" value="group-inv-payment" checked="">
+                                    Hình thức thanh toán
+                                </label>
+
+                                <label class="flex center-ver gap-5 cursor-pointer popup-list__item">
+                                    <input type="checkbox" class="setting-cb" value="group-inv-staff" checked="">
+                                    Nhân viên bán hàng
+                                </label>
+
+                                <label class="flex center-ver gap-5 cursor-pointer popup-list__item">
+                                    <input type="checkbox" class="setting-cb" value="group-inv-channel" checked="">
+                                    Kênh bán hàng
+                                </label>
+
+                                <label class="flex center-ver gap-5 cursor-pointer popup-list__item">
+                                    <input type="checkbox" class="setting-cb" value="group-inv-warehouse" checked="">
+                                    Kho hàng xuất
+                                </label>
+
+                                <label class="flex center-ver gap-5 cursor-pointer popup-list__item">
+                                    <input type="checkbox" class="setting-cb" value="group-inv-location" checked="">
+                                    Địa điểm kinh doanh
+                                </label>
                             </div>
                         </div>
                     </div>
@@ -42,7 +86,8 @@
                         <button
                             class="btn-submit-reset flex-1 btn-action__custom bg-secondary uppercase border-gray cursor-pointer padding-5-20">reset</button>
                         <button
-                            class="flex-1 btn-action__custom bg-secondary border-gray uppercase cursor-pointer padding-5-20 btn-close-setting">Cancel</button>
+                            class="flex-1 btn-action__custom bg-secondary border-gray uppercase cursor-pointer padding-5-20 btn-close-setting"
+                            data-_toggle-close-bound="true">Cancel</button>
                     </div>
                 </div>
                 <div class="erp-form gap-5 flex flex-wrap">
@@ -155,6 +200,68 @@
                     <h2 class="layout-component__title">Thông tin nhà cung cấp</h2>
                     <div class="list-btn flex center-ver center-hor aspect-ratio-1-1 cursor-pointer">
                         <img src="./img/icon/bar.svg" class="img-icon" alt="">
+                    </div>
+                </div>
+                <div class="flex-col gap-10 form-invoice__slot ">
+                    <div class="flex flex-wrap gap-30">
+                        <div class="flex-1 flex flex-col gap-5">
+                            <div id="popup-list-inv" class="flex flex-wrap gap-5 popup-list-inv">
+                                <label class="flex center-ver gap-5 cursor-pointer popup-list__item">
+                                    <input type="checkbox" class="setting-cb" value="group-inv-date" checked="">
+                                    Ngày xuất
+                                </label>
+
+                                <label class="flex center-ver gap-5 cursor-pointer popup-list__item">
+                                    <input type="checkbox" class="setting-cb" value="group-inv-serial" checked="">
+                                    Số phiếu
+                                </label>
+
+                                <label class="flex center-ver gap-5 cursor-pointer popup-list__item">
+                                    <input type="checkbox" class="setting-cb" value="group-inv-debt" checked="">
+                                    Số ngày được nợ
+                                </label>
+
+                                <label class="flex center-ver gap-5 cursor-pointer popup-list__item">
+                                    <input type="checkbox" class="setting-cb" value="group-inv-deadline" checked="">
+                                    Hạn thanh toán
+                                </label>
+
+                                <label class="flex center-ver gap-5 cursor-pointer popup-list__item">
+                                    <input type="checkbox" class="setting-cb" value="group-inv-payment" checked="">
+                                    Hình thức thanh toán
+                                </label>
+
+                                <label class="flex center-ver gap-5 cursor-pointer popup-list__item">
+                                    <input type="checkbox" class="setting-cb" value="group-inv-staff" checked="">
+                                    Nhân viên bán hàng
+                                </label>
+
+                                <label class="flex center-ver gap-5 cursor-pointer popup-list__item">
+                                    <input type="checkbox" class="setting-cb" value="group-inv-channel" checked="">
+                                    Kênh bán hàng
+                                </label>
+
+                                <label class="flex center-ver gap-5 cursor-pointer popup-list__item">
+                                    <input type="checkbox" class="setting-cb" value="group-inv-warehouse" checked="">
+                                    Kho hàng xuất
+                                </label>
+
+                                <label class="flex center-ver gap-5 cursor-pointer popup-list__item">
+                                    <input type="checkbox" class="setting-cb" value="group-inv-location" checked="">
+                                    Địa điểm kinh doanh
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex gap-10 border-top-gray padding-top-20">
+                        <button
+                            class="btn-submit-ok flex-1 btn-action__custom bg-secondary uppercase border-gray cursor-pointer padding-5-20">OK</button>
+                        <button
+                            class="btn-submit-reset flex-1 btn-action__custom bg-secondary uppercase border-gray cursor-pointer padding-5-20">reset</button>
+                        <button
+                            class="flex-1 btn-action__custom bg-secondary border-gray uppercase cursor-pointer padding-5-20 btn-close-setting"
+                            data-_toggle-close-bound="true">Cancel</button>
                     </div>
                 </div>
                 <div class="erp-form gap-5 flex flex-wrap">

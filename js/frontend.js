@@ -795,6 +795,16 @@ document.addEventListener("DOMContentLoaded", async () => {
       closeBtn: '.btn-close-setting',
       activeClass: 'active'
     },
+    // js 21-12-2026
+    {
+      trigger: '.list-btn',
+      target: '.form-invoice__slot',
+      behavior: 'activate',
+      closeOnOutside: true,
+      closeOnEsc: true,
+      closeBtn: '.btn-close-setting',
+      activeClass: 'active'
+    },
     {
       trigger: '.menu-mobile__btn',
       target: '.menu-mobile',

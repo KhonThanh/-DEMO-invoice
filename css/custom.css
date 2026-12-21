@@ -16,7 +16,7 @@
 
 .dynamic-table tbody tr td select {
     width: 100%;
-    background-color: transparent  ;
+    background-color: transparent;
     border: transparent;
 }
 
@@ -399,11 +399,11 @@ a.ui-button:active,
     border: 1px solid var(--primary-color);
     z-index: 9999;
     /* Đảm bảo nổi lên trên cùng */
-    width: 220px;
-    transition: border-color 0.3s;
-} */
+width: 220px;
+transition: border-color 0.3s;
+}
 
-.theme-option {
+*/ .theme-option {
     font-size: calc(var(--font-size-base) - 2px);
 }
 
@@ -488,7 +488,7 @@ a.ui-button:active,
     background-color: var(--primary-color);
 }
 
-.header-bottom__item:hover > a {
+.header-bottom__item:hover>a {
     color: var(--white-color);
 }
 
@@ -521,16 +521,16 @@ a.ui-button:active,
     color: var(--white-color);
 }
 
-.menu-mobile__btn{
+.menu-mobile__btn {
     max-width: 24px;
 }
 
 .menu-mobile__child-item,
-.menu-mobile__item{
+.menu-mobile__item {
     font-size: calc(var(--font-size-base) - 4px);
 }
 
-.menu-mobile{
+.menu-mobile {
     left: 0px;
     top: 100%;
     width: 50vw;
@@ -538,31 +538,32 @@ a.ui-button:active,
     border: 1px solid var(--primary-color);
 }
 
-.menu-mobile.active{
+.menu-mobile.active {
     display: flex;
 }
 
-.menu-mobile__btn{
+.menu-mobile__btn {
     display: none;
 }
 
-.maintenance-btn{
+.maintenance-btn {
     padding: 5px 10px;
     border: 1px solid var(--primary-color);
     font-size: calc(var(--font-size-base) - 4px);
     width: fit-content;
-}   
+}
 
 .footer-menu,
 .footer-menu strong,
-.footer-menu p{
+.footer-menu p {
     font-size: calc(var(--font-size-base) - 4px);
 }
 
 .auth-login__wrapper {
     /* Mấy cái width/margin đã có utility lo, chỉ style giao diện ở đây */
     padding: 28px 24px;
-    background: var(--white-background-color, #fff); /* Fallback màu */
+    background: var(--white-background-color, #fff);
+    /* Fallback màu */
     border-radius: 12px;
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
 }
@@ -588,7 +589,8 @@ a.ui-button:active,
     border: 1px solid var(--gray-color, #ccc);
     padding: 0px 10px;
     border-radius: 10px;
-    height: 44px; /* Set thẳng height vào thẻ bọc để icon hay con mắt (nếu có) dễ canh giữa */
+    height: 44px;
+    /* Set thẳng height vào thẻ bọc để icon hay con mắt (nếu có) dễ canh giữa */
 }
 
 .auth-login__input-group input {
@@ -633,7 +635,8 @@ a.ui-button:active,
 
 .auth-login__forget-pass {
     width: 100%;
-    justify-content: flex-end; /* Ép qua phải */
+    justify-content: flex-end;
+    /* Ép qua phải */
 }
 
 .auth-login__forget-pass a {
@@ -696,7 +699,7 @@ a.ui-button:active,
     width: 250px;
     box-shadow: 0 6px 20px rgba(0, 0, 0, 0.18);
     border: 1px solid var(--primary-color);
-    
+
     /* Mặc định giấu đi */
     opacity: 0;
     visibility: hidden;
@@ -745,4 +748,157 @@ a.ui-button:active,
 .color-swatch.active {
     outline: 2px solid #000;
     outline-offset: 1px;
+}
+
+/* css 21-12-2026 */
+.header-container__top {
+    padding: 0px 0px 10px 0px;
+    border-bottom: 1px solid var(--primary-color);
+}
+
+.nav-bar__item:not(:last-child)::after {
+    content: "/";
+    height: auto;
+    margin-left: 10px;
+}
+
+.nav-bar__item:not(:last-child)::after {
+    display: inline-block;
+    width: 10px;
+    background-position: center;
+    background-repeat: no-repeat;
+    aspect-ratio: 1 / 1;
+    background-size: contain;
+}
+
+.header-container__title {
+    font-size: calc(var(--font-size-base) + 9px);
+    font-weight: bold;
+    color: var(--primary-color);
+}
+
+.pagination-item {
+    aspect-ratio: 1 / 1;
+    width: 20px;
+    height: 20px;
+    color: var(--blue-color);
+    background-color: var(--gray-color);
+    border-radius: 50%;
+    font-size: calc(var(--font-size-base) - 5px);
+}
+
+.selector-item__container {
+    border: 1px solid var(--primary-color);
+    padding: 2px;
+}
+
+.selector-item {
+    border: none;
+}
+
+.section-item:focus {
+    outline: none;
+}
+
+.item-right,
+.item-left {
+    width: calc(40% - 10px);
+}
+
+.list-btn {
+    max-width: 20px;
+}
+
+.erp-form {
+    font-size: calc(var(--font-size-base) - 4px);
+}
+
+.erp-addon-wrap>.erp-control {
+    min-width: 0;
+    width: 100%;
+}
+
+.erp-icon-btn {
+    max-width: 16px;
+}
+
+.erp-reason-head ,
+.erp-title-wrap,
+.erp-field > label {
+    display: flex;
+    align-items: center;
+    height: 100%;
+    padding: 0 8px;
+    border: 1px solid var(--white-color);
+}
+
+.erp-title-wrap,
+.erp-addon-wrap,
+.erp-label,
+.erp-control,
+.erp-field {
+    width: calc(100% / 2 - 3px);
+}
+
+.erp-reason-head {
+    max-height: 22px;
+}
+
+.erp-field{
+    min-height: 22px;
+}
+
+.erp-field input,
+.erp-field select {
+    border: 1px solid var(--white-color);
+}
+
+.erp-field select:focus{
+    outline: none;
+} 
+
+.erp-add-btn{
+    aspect-ratio: 1/1;
+    max-width: 15px;
+    max-height: 15px;
+    padding: 5px;
+    background-color: var(--white-color);
+}
+
+.layout-component__title{
+    font-size: calc(var(--font-size-base) - 2px);
+}
+
+.erp-reason-head{
+    width: 24.1%;
+}
+
+.erp-reason-box {
+    flex: 1 1 70%;
+    padding: 2px;
+    border: 1px solid var(--white-color);
+}
+
+.erp-reason-box label{
+    width: calc(100% / 3 - 10px);
+}
+
+.erp-control {
+  color: #111827;
+  padding:0px 16px;
+}
+
+/* Nếu muốn phân biệt "đang trống / chưa nhập" với "đã có value" */
+.erp-control:placeholder-shown {
+  color: #6b7280;
+  font-style: italic;
+}
+
+.erp-control:not(:placeholder-shown) {
+  color: #111827;
+  font-style: normal;
+}
+
+.erp-control{
+    height: 100%;
 }

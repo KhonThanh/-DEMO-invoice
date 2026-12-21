@@ -14,6 +14,12 @@
     }
 }
 
+@media screen and (max-width: 1024px) {
+    .item-right, .item-left{
+        width: calc(100% / 2 - 8px);
+    }
+}
+
 @media screen and (max-width: 1073px) {}
 
 /* @media screen and (max-width: 900px) {} */
@@ -27,6 +33,10 @@
 @media screen and (max-width: 768px) {
     .menu-mobile__btn {
         display: block;
+    }
+
+    .item-right, .item-left{
+        width: 100% ;
     }
 
     .header-bottom__menu{

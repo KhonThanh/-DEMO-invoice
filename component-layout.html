@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Invoice | Trang chủ</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://code.jquery.com/ui/1.13.2/themes/base/jquery-ui.css">
+    <!-- <link rel="stylesheet" href="../css/style.min.css"> -->
+    <link rel="stylesheet" href="./css/base.css">
+    <link rel="stylesheet" href="./css/custom.css">
+    <link rel="stylesheet" href="./css/font.css">
+    <link rel="stylesheet" href="./css/responsive.css">
+    <link rel="stylesheet" href="./css/utility.css">
+</head>
+
+<body class="flex flex-col gap-10">
+    <header class="container-f bg-secondary" data-include="./component/header.html"></header>
+    <main class="flex flex-col gap-10">
+        <section class="container-l center-ver flex flex-col item-padding-80-0 gap-10"
+            data-include="./component/header-title.html"></section>
+        <section class="container-l flex jus-sb gap-10 bg-primary flex-wrap padding-10 border-radius-10">
+            <div class="item-left flex flex-col gap-10 ">
+                <div class="flex jus-sb center-ver gap-10 fill-view">
+                    <h2 class="layout-component__title">Thông tin phiếu xuất</h2>
+                    <div class="list-btn flex center-ver center-hor aspect-ratio-1-1 cursor-pointer">
+                        <img src="./img/icon/bar.svg" class="img-icon" alt="">
+                    </div>
+                </div>
+                <div class="flex-col gap-10 form-invoice__slot ">
+                    <div class="flex flex-wrap gap-30">
+                        <div class="flex-1 flex flex-col gap-5">
+                            <div id="popup-list-inv" class="flex flex-wrap gap-5 popup-list-inv">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex gap-10 border-top-gray padding-top-20">
+                        <button
+                            class="btn-submit-ok flex-1 btn-action__custom bg-secondary uppercase border-gray cursor-pointer padding-5-20">OK</button>
+                        <button
+                            class="btn-submit-reset flex-1 btn-action__custom bg-secondary uppercase border-gray cursor-pointer padding-5-20">reset</button>
+                        <button
+                            class="flex-1 btn-action__custom bg-secondary border-gray uppercase cursor-pointer padding-5-20 btn-close-setting">Cancel</button>
+                    </div>
+                </div>
+                <div class="erp-form gap-5 flex flex-wrap">
+                    <div class="erp-field flex  ">
+                        <label class="erp-label text-nowrap">Mẫu số</label>
+                        <input type="text" class="erp-control flex-1" />
+                    </div>
+                    <div class="erp-field flex ">
+                        <label class="erp-label text-nowrap">Ký hiệu</label>
+                        <input type="text" class="erp-control flex-1" />
+                    </div>
+                    <div class="erp-field flex ">
+                        <label class="erp-label text-nowrap">Số HĐ / T.Khai HQ</label>
+                        <input type="text" class="erp-control flex-1" />
+                    </div>
+                    <div class="erp-field flex ">
+                        <label class="erp-label text-nowrap">Ngày hóa đơn</label>
+                        <input type="text" class="erp-control flex-1 text-center" value="01/12/2026" />
+                    </div>
+                    <div class="erp-field flex ">
+                        <label class="erp-label text-nowrap">Ngày giao nhận hàng</label>
+                        <input type="text" class="erp-control flex-1 text-center" placeholder="dd/mm/yyyy" />
+                    </div>
+                    <div class="erp-field flex ">
+                        <label class="erp-label text-nowrap">Loại ngoại tệ</label>
+                        <select class="erp-control flex-1 text-center">
+                            <option value="VND" selected>VND</option>
+                            <option value="USD">USD</option>
+                            <option value="JPY">JPY</option>
+                        </select>
+                    </div>
+                    <div class="erp-field flex grid   grid-cols-2">
+                        <label class="erp-label text-nowrap">Số ngày được nợ</label>
+                        <input type="number" class="erp-control flex-1" />
+                    </div>
+                    <div class="erp-field flex  ">
+                        <label class="erp-label text-nowrap">Hạn thanh toán</label>
+                        <input type="text" class="erp-control flex-1 text-center" placeholder="dd/mm/yyyy" />
+                    </div>
+                    <div class="erp-field flex ">
+                        <label class="erp-label text-nowrap">Nhân viên nhập kho</label>
+                        <div class="erp-addon-wrap flex gap-5 flex-1 ">
+                            <input type="text" class="erp-control flex-1" />
+                            <div class="erp-icon-btn flex center-ver center-hor aspect-ratio-1-1 cursor-pointer">
+                                <img src="./img/icon/bar.svg" class="img-icon" alt="">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="erp-field flex  ">
+                        <label class="erp-label text-nowrap">Hình thức thanh toán</label>
+                        <select class="erp-control flex-1 text-center">
+                            <option value="TM/CK" selected>TM/CK</option>
+                            <option value="TM">TM</option>
+                            <option value="CK">CK</option>
+                        </select>
+                    </div>
+                    <div class="erp-field flex ">
+                        <div class="erp-title-wrap flex gap-5 jus-sb center-ver">
+                            <label class="erp-label text-nowrap">Mã kho</label>
+                            <a type="button" href="#" class="erp-add-btn flex center-ver center-hor cursor-pointer"
+                                title="Thêm kho">+</a>
+                        </div>
+                        <select class="erp-control flex-1 text-center">
+                            <option value="Kho F" selected>Kho F</option>
+                        </select>
+                    </div>
+                    <div class="erp-field flex ">
+                        <label class="erp-label text-nowrap">Tỷ giá</label>
+                        <input type="number" class="erp-control flex-1 text-center" value="1" />
+                    </div>
+                    <div class="erp-select fill-view flex erp-field--reason flex gap-1">
+                        <div class="erp-reason-head  flex jus-sb">
+                            <label class="erp-label text-nowrap">Lý do nhập</label>
+                            <a type="button" href="#" class="erp-add-btn flex center-ver center-hor cursor-pointer"
+                                title="Thêm lý do">+</a>
+                        </div>
+
+                        <div class="erp-reason-box flex gap-5 flex-wrap">
+                            <label class="flex center-ver gap-5 cursor-pointer">
+                                <input type="radio" name="ly_do_nhap" value="muon" checked />
+                                <span>Mượn hàng đối tác</span>
+                            </label>
+                            <label class="flex center-ver gap-5 cursor-pointer">
+                                <input type="radio" name="ly_do_nhap" value="mua" />
+                                <span>Mua hàng</span>
+                            </label>
+                            <label class="flex center-ver gap-5 cursor-pointer">
+                                <input type="radio" name="ly_do_nhap" value="tra" />
+                                <span>Trả hàng</span>
+                            </label>
+                            <label class="flex center-ver gap-5 cursor-pointer">
+                                <input type="radio" name="ly_do_nhap" value="chuyen_kho" />
+                                <span>Chuyển kho nội bộ</span>
+                            </label>
+                            <label class="flex center-ver gap-5 cursor-pointer">
+                                <input type="radio" name="ly_do_nhap" value="hang_tang" />
+                                <span>Hàng tặng</span>
+                            </label>
+                            <label class="flex center-ver gap-5 cursor-pointer">
+                                <input type="radio" name="ly_do_nhap" value="khac" />
+                                <span>Khác</span>
+                            </label>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+            <div class="item-right flex flex-col gap-10 ">
+                <div class="flex jus-sb center-ver gap-10 fill-view">
+                    <h2 class="layout-component__title">Thông tin nhà cung cấp</h2>
+                    <div class="list-btn flex center-ver center-hor aspect-ratio-1-1 cursor-pointer">
+                        <img src="./img/icon/bar.svg" class="img-icon" alt="">
+                    </div>
+                </div>
+                <div class="erp-form gap-5 flex flex-wrap">
+                    <div class="erp-field flex  ">
+                        <label class="erp-label text-nowrap">Tìm nhanh</label>
+                        <input type="text" class="erp-control flex-1" placeholder="Nhập MST / Tên nhà cung cấp" />
+                    </div>
+                    <div class="erp-field flex ">
+                        <label class="erp-label text-nowrap">Mã số thuế</label>
+                        <input type="text" class="erp-control flex-1" />
+                    </div>
+                    <div class="erp-field flex ">
+                        <label class="erp-label text-nowrap">Mã đơn vị cung cấp</label>
+                        <input type="text" class="erp-control flex-1" />
+                    </div>
+                    <div class="erp-field flex ">
+                        <label class="erp-label text-nowrap">Nhà cung cấp</label>
+                        <input type="text" class="erp-control flex-1 text-center" />
+                    </div>
+                    <div class="erp-field flex ">
+                        <label class="erp-label text-nowrap">Đơn vị cung cấp</label>
+                        <input type="text" class="erp-control flex-1 text-center" />
+                    </div>
+                    <div class="erp-field flex ">
+                        <label class="erp-label text-nowrap">Địa chỉ</label>
+                        <input type="text" class="erp-control flex-1 text-center" />
+                    </div>
+                    <div class="erp-field flex ">
+                        <label class="erp-label text-nowrap">Email</label>
+                        <input type="text" class="erp-control flex-1 text-center" />
+                    </div>
+                    <div class="erp-field flex ">
+                        <label class="erp-label text-nowrap">Điện thoại</label>
+                        <input type="text" class="erp-control flex-1 text-center" />
+                    </div>
+                    <div class="erp-field flex ">
+                        <label class="erp-label text-nowrap">Số tài khoản</label>
+                        <input type="text" class="erp-control flex-1 text-center" />
+                    </div>
+                    <div class="erp-field flex ">
+                        <label class="erp-label text-nowrap">Ngân hàng</label>
+                        <input type="text" class="erp-control flex-1 text-center" />
+                    </div>
+                    <div class="erp-field flex ">
+                        <label class="erp-label text-nowrap">Số PO</label>
+                        <div class="erp-addon-wrap flex gap-5 flex-1 center-ver fill-height">
+                            <input type="text" class="erp-control flex-1" />
+                            <a type="button" href="#" class="erp-add-btn flex center-ver center-hor cursor-pointer"
+                                title="Thêm lý do">+</a>
+                        </div>
+                    </div>
+                    <div class="erp-field flex ">
+                        <label class="erp-label text-nowrap">Sô hợp đồng</label>
+                        <input type="text" class="erp-control flex-1 text-center" placeholder="Mã hợp đồng" />
+                    </div>
+                    <div class="erp-field flex flex-1 ">
+                        <label class="erp-label erp-reason-head text-nowrap">Ghi chú</label>
+                        <input type="text" class="erp-control flex-1 text-center" />
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    <footer class="container-f bg-secondary center-ver flex flex-col item-padding-80-0 gap-30"
+        data-include="./component/footer.html"></footer>
+    <script defer src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script defer src="https://code.jquery.com/ui/1.13.2/jquery-ui.min.js"></script>
+    <script defer src="./js/frontend.js"></script>
+</body>
+
+</html>

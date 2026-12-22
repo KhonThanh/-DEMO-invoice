@@ -1,40 +1,40 @@
 // ----------- Vùng chức năng -------------
 // 🧩 1️⃣ Include HTML Components
-async function includeHTML(callback) {
-  const elements = document.querySelectorAll("[data-include]");
-  if (!elements.length) {
-    if (callback) callback();
-    return;
-  }
+// async function includeHTML(callback) {
+//   const elements = document.querySelectorAll("[data-include]");
+//   if (!elements.length) {
+//     if (callback) callback();
+//     return;
+//   }
 
-  // Thêm chữ await ở đây để bắt nó CHỜ tải xong hết các file HTML
-  await Promise.all([...elements].map(async (el) => {
-    const file = el.getAttribute("data-include");
-    if (!file) return;
+//   // Thêm chữ await ở đây để bắt nó CHỜ tải xong hết các file HTML
+//   await Promise.all([...elements].map(async (el) => {
+//     const file = el.getAttribute("data-include");
+//     if (!file) return;
 
-    const version = "1.0.0";
-    const cacheKey = `comp-${file}-${version}`;
-    let html = sessionStorage.getItem(cacheKey);
+//     const version = "1.0.0";
+//     const cacheKey = `comp-${file}-${version}`;
+//     let html = sessionStorage.getItem(cacheKey);
 
-    if (!html) {
-      Object.keys(sessionStorage).forEach(key => { if (key.startsWith(`comp-${file}`)) sessionStorage.removeItem(key); });
-      const res = await fetch(file, { cache: "reload" });
-      if (res.ok) { // Check thêm xem có lỗi 404 không cho chắc cốp
-        html = await res.text();
-        sessionStorage.setItem(cacheKey, html);
-      }
-    }
+//     if (!html) {
+//       Object.keys(sessionStorage).forEach(key => { if (key.startsWith(`comp-${file}`)) sessionStorage.removeItem(key); });
+//       const res = await fetch(file, { cache: "reload" });
+//       if (res.ok) { // Check thêm xem có lỗi 404 không cho chắc cốp
+//         html = await res.text();
+//         sessionStorage.setItem(cacheKey, html);
+//       }
+//     }
 
-    if (html) {
-      el.innerHTML = html;
-      if (typeof initResponsive === "function") initResponsive(el);
-    }
-  }));
+//     if (html) {
+//       el.innerHTML = html;
+//       if (typeof initResponsive === "function") initResponsive(el);
+//     }
+//   }));
 
-  // Khúc này sẽ chạy SAU KHI toàn bộ HTML đã được chèn vào DOM
-  document.dispatchEvent(new Event("includesLoaded"));
-  if (callback) callback();
-}
+//   // Khúc này sẽ chạy SAU KHI toàn bộ HTML đã được chèn vào DOM
+//   document.dispatchEvent(new Event("includesLoaded"));
+//   if (callback) callback();
+// }
 
 // js thêm active
 function initToggleSystem(configs = []) {
@@ -193,277 +193,277 @@ function initToggleSystem(configs = []) {
 }
 
 // 🖼️ 2️⃣ Lazy Load + Set Dimensions
-function applyImageEnhancements(root = document) {
-  root.querySelectorAll("img").forEach(img => {
-    // Lazy load
-    if (!img.hasAttribute("loading")) img.setAttribute("loading", "lazy");
+// function applyImageEnhancements(root = document) {
+//   root.querySelectorAll("img").forEach(img => {
+//     // Lazy load
+//     if (!img.hasAttribute("loading")) img.setAttribute("loading", "lazy");
 
-    // Alt text
-    if (!img.hasAttribute("alt") || img.alt.trim() === "") {
-      const fileName = img.src.split("/").pop().split(".")[0] || "image";
-      img.setAttribute("alt", fileName.replace(/[-_]/g, " "));
-    }
+//     // Alt text
+//     if (!img.hasAttribute("alt") || img.alt.trim() === "") {
+//       const fileName = img.src.split("/").pop().split(".")[0] || "image";
+//       img.setAttribute("alt", fileName.replace(/[-_]/g, " "));
+//     }
 
-    // Hàm set kích thước an toàn
-    const setDim = () => {
-      if (img.naturalWidth > 0 && img.naturalHeight > 0) {
-        if (!img.hasAttribute("width")) img.setAttribute("width", img.naturalWidth);
-        if (!img.hasAttribute("height")) img.setAttribute("height", img.naturalHeight);
-      }
-    };
+//     // Hàm set kích thước an toàn
+//     const setDim = () => {
+//       if (img.naturalWidth > 0 && img.naturalHeight > 0) {
+//         if (!img.hasAttribute("width")) img.setAttribute("width", img.naturalWidth);
+//         if (!img.hasAttribute("height")) img.setAttribute("height", img.naturalHeight);
+//       }
+//     };
 
-    // Nếu ảnh đã load sẵn (cache hoặc render sớm)
-    if (img.complete) setTimeout(setDim, 50);
-    else img.addEventListener("load", setDim);
+//     // Nếu ảnh đã load sẵn (cache hoặc render sớm)
+//     if (img.complete) setTimeout(setDim, 50);
+//     else img.addEventListener("load", setDim);
 
-    // Chỉ xử lý khi xuất hiện trong viewport
-    const io = new IntersectionObserver((entries, obs) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          setDim();
-          obs.unobserve(entry.target);
-        }
-      });
-    }, { rootMargin: "200px 0px" });
-    io.observe(img);
-  });
-}
+//     // Chỉ xử lý khi xuất hiện trong viewport
+//     const io = new IntersectionObserver((entries, obs) => {
+//       entries.forEach(entry => {
+//         if (entry.isIntersecting) {
+//           setDim();
+//           obs.unobserve(entry.target);
+//         }
+//       });
+//     }, { rootMargin: "200px 0px" });
+//     io.observe(img);
+//   });
+// }
 
 // ✨ 3️⃣ Scroll Reveal Effect
-function initRevealEffect() {
-  const sections = document.querySelectorAll("section, footer");
-  if (!sections.length) return;
+// function initRevealEffect() {
+//   const sections = document.querySelectorAll("section, footer");
+//   if (!sections.length) return;
 
-  sections.forEach(sec => sec.classList.add("hidden-section"));
+//   sections.forEach(sec => sec.classList.add("hidden-section"));
 
-  let revealIndex = 0;
-  let resetTimeout; // Biến dùng để reset bộ đếm
+//   let revealIndex = 0;
+//   let resetTimeout; // Biến dùng để reset bộ đếm
 
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        const el = entry.target;
+//   const observer = new IntersectionObserver((entries) => {
+//     entries.forEach(entry => {
+//       if (entry.isIntersecting) {
+//         const el = entry.target;
 
-        // Tăng delay lên 100ms (thay vì 20ms) để thấy rõ sự nối đuôi "ảo diệu" hơn
-        el.style.transitionDelay = `${revealIndex * 100}ms`;
+//         // Tăng delay lên 100ms (thay vì 20ms) để thấy rõ sự nối đuôi "ảo diệu" hơn
+//         el.style.transitionDelay = `${revealIndex * 100}ms`;
 
-        el.classList.add("show-up");
-        observer.unobserve(el);
+//         el.classList.add("show-up");
+//         observer.unobserve(el);
 
-        revealIndex++;
+//         revealIndex++;
 
-        // Bí kíp ở đây: Nếu trong vòng 100ms không có section nào mới xuất hiện
-        // thì reset bộ đếm về 0. Tránh việc các section ở cuối trang bị delay mấy giây.
-        clearTimeout(resetTimeout);
-        resetTimeout = setTimeout(() => {
-          revealIndex = 0;
-        }, 100);
-      }
-    });
-  }, {
-    threshold: 0.1, // Hiện ra 10% là bắt đầu kích hoạt
-    rootMargin: "0px 0px -10% 0px" // Kích hoạt sớm hơn 1 xíu để khách không thấy khoảng trắng
-  });
+//         // Bí kíp ở đây: Nếu trong vòng 100ms không có section nào mới xuất hiện
+//         // thì reset bộ đếm về 0. Tránh việc các section ở cuối trang bị delay mấy giây.
+//         clearTimeout(resetTimeout);
+//         resetTimeout = setTimeout(() => {
+//           revealIndex = 0;
+//         }, 100);
+//       }
+//     });
+//   }, {
+//     threshold: 0.1, // Hiện ra 10% là bắt đầu kích hoạt
+//     rootMargin: "0px 0px -10% 0px" // Kích hoạt sớm hơn 1 xíu để khách không thấy khoảng trắng
+//   });
 
-  sections.forEach(sec => observer.observe(sec));
-}
+//   sections.forEach(sec => observer.observe(sec));
+// }
 
-function extractHeadingData(contentSelector, headingTags = "h1, h2, h3, h4, h5, h6") {
-  const content = contentSelector === "all" ? document : document.querySelector(contentSelector);
+// function extractHeadingData(contentSelector, headingTags = "h1, h2, h3, h4, h5, h6") {
+//   const content = contentSelector === "all" ? document : document.querySelector(contentSelector);
 
-  if (!content) {
-    console.warn(`Không tìm thấy vùng quét: ${contentSelector}`);
-    return [];
-  }
+//   if (!content) {
+//     console.warn(`Không tìm thấy vùng quét: ${contentSelector}`);
+//     return [];
+//   }
 
-  const headings = content.querySelectorAll(headingTags);
-  if (!headings.length) return [];
+//   const headings = content.querySelectorAll(headingTags);
+//   if (!headings.length) return [];
 
-  const toSlug = str => str
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .replace(/đ/g, "d").replace(/Đ/g, "D")
-    .replace(/\s+/g, "-")
-    .replace(/[^\w\-]/g, "")
-    .toLowerCase();
+//   const toSlug = str => str
+//     .normalize("NFD")
+//     .replace(/[\u0300-\u036f]/g, "")
+//     .replace(/đ/g, "d").replace(/Đ/g, "D")
+//     .replace(/\s+/g, "-")
+//     .replace(/[^\w\-]/g, "")
+//     .toLowerCase();
 
-  const data = [];
+//   const data = [];
 
-  headings.forEach((h, i) => {
-    const text = h.textContent.trim();
+//   headings.forEach((h, i) => {
+//     const text = h.textContent.trim();
 
-    let id = h.id || toSlug(text) || `heading-${i}`;
+//     let id = h.id || toSlug(text) || `heading-${i}`;
 
-    if (document.getElementById(id) && document.getElementById(id) !== h) {
-      let baseId = id;
-      let counter = 1;
-      while (document.getElementById(`${baseId}-${counter}`) && document.getElementById(`${baseId}-${counter}`) !== h) {
-        counter++;
-      }
-      id = `${baseId}-${counter}`;
-    }
+//     if (document.getElementById(id) && document.getElementById(id) !== h) {
+//       let baseId = id;
+//       let counter = 1;
+//       while (document.getElementById(`${baseId}-${counter}`) && document.getElementById(`${baseId}-${counter}`) !== h) {
+//         counter++;
+//       }
+//       id = `${baseId}-${counter}`;
+//     }
 
-    h.id = id;
-    data.push({
-      id: id,
-      text: text,
-      tag: h.tagName.toLowerCase()
-    });
-  });
+//     h.id = id;
+//     data.push({
+//       id: id,
+//       text: text,
+//       tag: h.tagName.toLowerCase()
+//     });
+//   });
 
-  return data;
-}
+//   return data;
+// }
 
 // HÀM 2: NHÂN BẢN TEMPLATE VÀ ĐỔ DỮ LIỆU
-function renderDynamicList(headingData, targetSelector) {
-  if (!headingData || headingData.length === 0) return;
+// function renderDynamicList(headingData, targetSelector) {
+//   if (!headingData || headingData.length === 0) return;
 
-  const targetContainer = document.querySelector(targetSelector);
-  if (!targetContainer) {
-    console.log('Không tìm thấy menu');
-    return;
-  }
+//   const targetContainer = document.querySelector(targetSelector);
+//   if (!targetContainer) {
+//     console.log('Không tìm thấy menu');
+//     return;
+//   }
 
-  const template = targetContainer.firstElementChild;
-  if (!template) {
-    console.warn(`Vui lòng để lại 1 thẻ con trong ${targetSelector} để làm mẫu!`);
-    return;
-  }
+//   const template = targetContainer.firstElementChild;
+//   if (!template) {
+//     console.warn(`Vui lòng để lại 1 thẻ con trong ${targetSelector} để làm mẫu!`);
+//     return;
+//   }
 
-  targetContainer.innerHTML = "";
+//   targetContainer.innerHTML = "";
 
-  headingData.forEach(item => {
-    const clone = template.cloneNode(true);
-    const aTag = clone.querySelector("a");
+//   headingData.forEach(item => {
+//     const clone = template.cloneNode(true);
+//     const aTag = clone.querySelector("a");
 
-    if (aTag) {
-      aTag.href = `#${item.id}`;
-      let rawText = item.text;
-      let formattedText = rawText.charAt(0).toUpperCase() + rawText.slice(1).toLowerCase();
-      aTag.textContent = formattedText;
+//     if (aTag) {
+//       aTag.href = `#${item.id}`;
+//       let rawText = item.text;
+//       let formattedText = rawText.charAt(0).toUpperCase() + rawText.slice(1).toLowerCase();
+//       aTag.textContent = formattedText;
 
-      aTag.addEventListener("click", e => {
-        e.preventDefault();
-        const targetSection = document.getElementById(item.id);
+//       aTag.addEventListener("click", e => {
+//         e.preventDefault();
+//         const targetSection = document.getElementById(item.id);
 
-        if (targetSection) {
-          const headerHeight = 300;
-          const elementPosition = targetSection.getBoundingClientRect().top;
-          const offsetPosition = elementPosition + window.scrollY - headerHeight;
+//         if (targetSection) {
+//           const headerHeight = 300;
+//           const elementPosition = targetSection.getBoundingClientRect().top;
+//           const offsetPosition = elementPosition + window.scrollY - headerHeight;
 
-          window.scrollTo({
-            top: offsetPosition,
-            behavior: "smooth"
-          });
-        }
-      });
-    }
+//           window.scrollTo({
+//             top: offsetPosition,
+//             behavior: "smooth"
+//           });
+//         }
+//       });
+//     }
 
-    targetContainer.appendChild(clone);
-  });
-}
+//     targetContainer.appendChild(clone);
+//   });
+// }
 
 // js validate form
-function validateField(input) {
-  const group = input.closest(".form-group");
-  const error = group?.querySelector(".error-msg");
-  let message = "";
+// function validateField(input) {
+//   const group = input.closest(".form-group");
+//   const error = group?.querySelector(".error-msg");
+//   let message = "";
 
-  const value = input.value.trim();
+//   const value = input.value.trim();
 
-  if (input.hasAttribute("required") && !value) {
-    message = input.dataset.msg || "Vui lòng không để trống";
-  }
+//   if (input.hasAttribute("required") && !value) {
+//     message = input.dataset.msg || "Vui lòng không để trống";
+//   }
 
-  if (!message && input.type === "email" && value) {
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!emailRegex.test(value)) message = "Email không hợp lệ";
-  }
+//   if (!message && input.type === "email" && value) {
+//     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+//     if (!emailRegex.test(value)) message = "Email không hợp lệ";
+//   }
 
-  if (!message && input.hasAttribute("minlength")) {
-    const min = +input.getAttribute("minlength");
-    if (value.length < min) {
-      message = input.dataset.msg || `Tối thiểu ${min} ký tự`;
-    }
-  }
+//   if (!message && input.hasAttribute("minlength")) {
+//     const min = +input.getAttribute("minlength");
+//     if (value.length < min) {
+//       message = input.dataset.msg || `Tối thiểu ${min} ký tự`;
+//     }
+//   }
 
-  if (!message && input.tagName === "SELECT" && input.required) {
-    if (!input.value) message = "Vui lòng chọn một giá trị";
-  }
+//   if (!message && input.tagName === "SELECT" && input.required) {
+//     if (!input.value) message = "Vui lòng chọn một giá trị";
+//   }
 
-  if (!message && input.type === "checkbox" && input.required) {
-    if (!input.checked) message = "Vui lòng xác nhận";
-  }
+//   if (!message && input.type === "checkbox" && input.required) {
+//     if (!input.checked) message = "Vui lòng xác nhận";
+//   }
 
-  if (!message && input.pattern && input.value) {
-    const regex = new RegExp(input.pattern);
-    if (!regex.test(input.value)) {
-      message = input.dataset.msg || "Giá trị không hợp lệ";
-    }
-  }
+//   if (!message && input.pattern && input.value) {
+//     const regex = new RegExp(input.pattern);
+//     if (!regex.test(input.value)) {
+//       message = input.dataset.msg || "Giá trị không hợp lệ";
+//     }
+//   }
 
-  if (group) group.classList.toggle("error", !!message);
-  if (error) error.textContent = message;
+//   if (group) group.classList.toggle("error", !!message);
+//   if (error) error.textContent = message;
 
-  return !message;
-}
+//   return !message;
+// }
 
-function validateForm(form) {
-  let isValid = true;
-  form.querySelectorAll("input, textarea").forEach(input => {
-    if (!validateField(input)) isValid = false;
-  });
-  return isValid;
-}
+// function validateForm(form) {
+//   let isValid = true;
+//   form.querySelectorAll("input, textarea").forEach(input => {
+//     if (!validateField(input)) isValid = false;
+//   });
+//   return isValid;
+// }
 
-function initFormValidation(root = document) {
-  root.querySelectorAll(".js-validate-form").forEach(form => {
-    if (form.dataset._validated) return;
-    form.dataset._validated = "true";
+// function initFormValidation(root = document) {
+//   root.querySelectorAll(".js-validate-form").forEach(form => {
+//     if (form.dataset._validated) return;
+//     form.dataset._validated = "true";
 
-    form.querySelectorAll("input, textarea").forEach(input => {
-      input.addEventListener("input", () => validateField(input));
-    });
+//     form.querySelectorAll("input, textarea").forEach(input => {
+//       input.addEventListener("input", () => validateField(input));
+//     });
 
-    form.addEventListener("submit", e => {
-      if (!validateForm(form)) e.preventDefault();
-    });
-  });
-}
+//     form.addEventListener("submit", e => {
+//       if (!validateForm(form)) e.preventDefault();
+//     });
+//   });
+// }
 
 // js chức năng table
-function renderFormSettingsData() {
+// function renderFormSettingsData() {
 
-  const formSections = document.querySelectorAll('.form-invoice');
+//   const formSections = document.querySelectorAll('.form-invoice');
 
-  formSections.forEach(section => {
+//   formSections.forEach(section => {
 
-    const listContainer = section.querySelector('[id^="popup-list-"]');
-    const formBody = section.querySelector('.section-body');
+//     const listContainer = section.querySelector('[id^="popup-list-"]');
+//     const formBody = section.querySelector('.section-body');
 
-    if (!listContainer || !formBody) return;
+//     if (!listContainer || !formBody) return;
 
-    const formGroups = formBody.querySelectorAll('.form-group');
-    let htmlString = '';
+//     const formGroups = formBody.querySelectorAll('.form-group');
+//     let htmlString = '';
 
-    formGroups.forEach(group => {
-      if (!group.id) return;
+//     formGroups.forEach(group => {
+//       if (!group.id) return;
 
-      const isActive = group.classList.contains('active');
-      const title = group.querySelector('.input-title')?.textContent || 'Chưa đặt tên';
-      const isChecked = isActive ? 'checked' : '';
+//       const isActive = group.classList.contains('active');
+//       const title = group.querySelector('.input-title')?.textContent || 'Chưa đặt tên';
+//       const isChecked = isActive ? 'checked' : '';
 
-      htmlString += `
-                <label class="flex center-ver gap-5 cursor-pointer popup-list__item ">
-                    <input type="checkbox" class="setting-cb" value="${group.id}" ${isChecked}> 
-                    ${title}
-                </label>
-            `;
-    });
+//       htmlString += `
+//                 <label class="flex center-ver gap-5 cursor-pointer popup-list__item ">
+//                     <input type="checkbox" class="setting-cb" value="${group.id}" ${isChecked}> 
+//                     ${title}
+//                 </label>
+//             `;
+//     });
 
-    listContainer.innerHTML = htmlString;
-  });
-}
+//     listContainer.innerHTML = htmlString;
+//   });
+// }
 
 function initSmartFormSettings() {
   const formSections = document.querySelectorAll('.form-invoice');
@@ -659,50 +659,50 @@ function syncElementWidth(targetSelector, tableSelector, startIndex = 0, colCoun
   resizeObserver.observe(tableElement);
 }
 // js mới 5-10-2026 mới cập nhật
-function adjustColorBrightness(hex, percent) {
-  let num = parseInt(hex.replace('#', ''), 16),
-    amt = Math.round(2.55 * percent),
-    R = (num >> 16) + amt,
-    G = (num >> 8 & 0x00FF) + amt,
-    B = (num & 0x0000FF) + amt;
-  R = Math.min(255, Math.max(0, R));
-  G = Math.min(255, Math.max(0, G));
-  B = Math.min(255, Math.max(0, B));
-  return '#' + (0x1000000 + R * 0x10000 + G * 0x100 + B).toString(16).slice(1);
-}
+// function adjustColorBrightness(hex, percent) {
+//   let num = parseInt(hex.replace('#', ''), 16),
+//     amt = Math.round(2.55 * percent),
+//     R = (num >> 16) + amt,
+//     G = (num >> 8 & 0x00FF) + amt,
+//     B = (num & 0x0000FF) + amt;
+//   R = Math.min(255, Math.max(0, R));
+//   G = Math.min(255, Math.max(0, G));
+//   B = Math.min(255, Math.max(0, B));
+//   return '#' + (0x1000000 + R * 0x10000 + G * 0x100 + B).toString(16).slice(1);
+// }
 
-function mixWithWhite(hex, ratio = 0.15) {
-  hex = hex.replace('#', '');
+// function mixWithWhite(hex, ratio = 0.15) {
+//   hex = hex.replace('#', '');
 
-  let r = parseInt(hex.substring(0, 2), 16);
-  let g = parseInt(hex.substring(2, 4), 16);
-  let b = parseInt(hex.substring(4, 6), 16);
-  let rNew = Math.round(r * ratio + 255 * (1 - ratio));
-  let gNew = Math.round(g * ratio + 255 * (1 - ratio));
-  let bNew = Math.round(b * ratio + 255 * (1 - ratio));
+//   let r = parseInt(hex.substring(0, 2), 16);
+//   let g = parseInt(hex.substring(2, 4), 16);
+//   let b = parseInt(hex.substring(4, 6), 16);
+//   let rNew = Math.round(r * ratio + 255 * (1 - ratio));
+//   let gNew = Math.round(g * ratio + 255 * (1 - ratio));
+//   let bNew = Math.round(b * ratio + 255 * (1 - ratio));
 
-  return '#' + ((1 << 24) + (rNew << 16) + (gNew << 8) + bNew).toString(16).slice(1);
-}
-function applyThemeColor(primaryHex) {
-  const secondaryHex = mixWithWhite(primaryHex, 0.15);
+//   return '#' + ((1 << 24) + (rNew << 16) + (gNew << 8) + bNew).toString(16).slice(1);
+// }
+// function applyThemeColor(primaryHex) {
+//   const secondaryHex = mixWithWhite(primaryHex, 0.15);
 
-  const thirdHex = mixWithWhite(primaryHex, 0.30);
+//   const thirdHex = mixWithWhite(primaryHex, 0.30);
 
-  const root = document.documentElement;
-  root.style.setProperty('--primary-color', primaryHex);
-  root.style.setProperty('--secondary-color', secondaryHex);
-  root.style.setProperty('--third-color', thirdHex);
+//   const root = document.documentElement;
+//   root.style.setProperty('--primary-color', primaryHex);
+//   root.style.setProperty('--secondary-color', secondaryHex);
+//   root.style.setProperty('--third-color', thirdHex);
 
-  localStorage.setItem('app_selected_theme', primaryHex);
+//   localStorage.setItem('app_selected_theme', primaryHex);
 
-  document.querySelectorAll('.color-swatch').forEach(s => {
-    if (s.getAttribute('data-color').toLowerCase() === primaryHex.toLowerCase()) {
-      s.classList.add('active');
-    } else {
-      s.classList.remove('active');
-    }
-  });
-}
+//   document.querySelectorAll('.color-swatch').forEach(s => {
+//     if (s.getAttribute('data-color').toLowerCase() === primaryHex.toLowerCase()) {
+//       s.classList.add('active');
+//     } else {
+//       s.classList.remove('active');
+//     }
+//   });
+// }
 
 function initWordThemePicker() {
   const toggleBtn = document.getElementById('theme-toggle-btn');

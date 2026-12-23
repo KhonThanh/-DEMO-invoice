@@ -1,40 +1,40 @@
 // ----------- Vùng chức năng -------------
 // 🧩 1️⃣ Include HTML Components
-// async function includeHTML(callback) {
-//   const elements = document.querySelectorAll("[data-include]");
-//   if (!elements.length) {
-//     if (callback) callback();
-//     return;
-//   }
+async function includeHTML(callback) {
+  const elements = document.querySelectorAll("[data-include]");
+  if (!elements.length) {
+    if (callback) callback();
+    return;
+  }
 
-//   // Thêm chữ await ở đây để bắt nó CHỜ tải xong hết các file HTML
-//   await Promise.all([...elements].map(async (el) => {
-//     const file = el.getAttribute("data-include");
-//     if (!file) return;
+  // Thêm chữ await ở đây để bắt nó CHỜ tải xong hết các file HTML
+  await Promise.all([...elements].map(async (el) => {
+    const file = el.getAttribute("data-include");
+    if (!file) return;
 
-//     const version = "1.0.0";
-//     const cacheKey = `comp-${file}-${version}`;
-//     let html = sessionStorage.getItem(cacheKey);
+    const version = "1.0.0";
+    const cacheKey = `comp-${file}-${version}`;
+    let html = sessionStorage.getItem(cacheKey);
 
-//     if (!html) {
-//       Object.keys(sessionStorage).forEach(key => { if (key.startsWith(`comp-${file}`)) sessionStorage.removeItem(key); });
-//       const res = await fetch(file, { cache: "reload" });
-//       if (res.ok) { // Check thêm xem có lỗi 404 không cho chắc cốp
-//         html = await res.text();
-//         sessionStorage.setItem(cacheKey, html);
-//       }
-//     }
+    if (!html) {
+      Object.keys(sessionStorage).forEach(key => { if (key.startsWith(`comp-${file}`)) sessionStorage.removeItem(key); });
+      const res = await fetch(file, { cache: "reload" });
+      if (res.ok) { // Check thêm xem có lỗi 404 không cho chắc cốp
+        html = await res.text();
+        sessionStorage.setItem(cacheKey, html);
+      }
+    }
 
-//     if (html) {
-//       el.innerHTML = html;
-//       if (typeof initResponsive === "function") initResponsive(el);
-//     }
-//   }));
+    if (html) {
+      el.innerHTML = html;
+      if (typeof initResponsive === "function") initResponsive(el);
+    }
+  }));
 
-//   // Khúc này sẽ chạy SAU KHI toàn bộ HTML đã được chèn vào DOM
-//   document.dispatchEvent(new Event("includesLoaded"));
-//   if (callback) callback();
-// }
+  // Khúc này sẽ chạy SAU KHI toàn bộ HTML đã được chèn vào DOM
+  document.dispatchEvent(new Event("includesLoaded"));
+  if (callback) callback();
+}
 
 // js thêm active
 function initToggleSystem(configs = []) {
